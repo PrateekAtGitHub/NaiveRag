@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprise-rag"
+version = "1.0.0"
+description = "Production-grade Retrieval-Augmented Generation service powered by Google Gemini"
+requires-python = ">=3.10"
+dependencies = [
+    "google-genai>=1.0",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "numpy>=1.26",
+    "pypdf>=4.0",
+    "python-docx>=1.1",
+    "beautifulsoup4>=4.12",
+    "tiktoken>=0.7",
+    "prometheus-client>=0.20",
+    "python-multipart>=0.0.9",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# Local neural embeddings + cross-encoder reranking
+local-models = ["sentence-transformers>=3.0"]
+# Hosted embeddings
+voyage = ["voyageai>=0.3"]
+# Production vector database
+qdrant = ["qdrant-client>=1.9"]
+# Distributed cache / rate limiting
+redis = ["redis>=5.0"]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[project.scripts]
+rag = "rag.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rag*"]
+
+[tool.setuptools.package-data]
+rag = ["api/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

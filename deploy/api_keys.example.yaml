@@ -1,0 +1,13 @@
+# Generate entries with: python -m rag.cli keygen --key-id <name> --tenant <t> --groups public,hr --role reader
+# Only the SHA-256 of each key is stored here.
+keys:
+  - key_sha256: "replace-with-sha256-of-key"
+    key_id: hr-portal
+    tenant: default
+    groups: [public, hr]
+    role: reader
+  - key_sha256: "replace-with-sha256-of-key"
+    key_id: ingestion-bot
+    tenant: default
+    groups: [public]
+    role: writer

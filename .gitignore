@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+var/
+.env
+deploy/api_keys.yaml
+*.egg-info/
+eval_report.json
+.DS_Store

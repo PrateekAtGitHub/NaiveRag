@@ -1,0 +1,9 @@
+{"question": "How many days of annual leave do full-time employees get?", "relevant": ["leave_policy"], "reference_answer": "25 days of paid annual leave per year.", "answerable": true}
+{"question": "Can I carry over unused vacation days?", "relevant": ["leave_policy"], "reference_answer": "Up to 5 unused days can be carried over; they expire on 31 March.", "answerable": true}
+{"question": "How long is parental leave for the primary caregiver?", "relevant": ["leave_policy"], "reference_answer": "20 weeks fully paid.", "answerable": true}
+{"question": "What should I do about error E-4012?", "relevant": ["incident_runbook"], "reference_answer": "Rotate the payment gateway token with payctl rotate --env prod and restart billing-worker; escalate to Payments after 10 minutes.", "answerable": true}
+{"question": "When are production deployments frozen?", "relevant": ["deployment"], "reference_answer": "Fridays after 14:00 UTC and 20 December to 3 January.", "answerable": true}
+{"question": "What is the hotel limit per night when travelling?", "relevant": ["expense_policy"], "reference_answer": "USD 250 per night.", "answerable": true}
+{"question": "How much is the home office stipend?", "relevant": ["remote_work"], "reference_answer": "A one-time USD 750 stipend.", "answerable": true}
+{"question": "Did marketing overspend in Q3?", "relevant": ["q3_budget"], "reference_answer": "Yes, Marketing spent USD 472,000 against a USD 450,000 budget.", "answerable": true}
+{"question": "What is the company's stock ticker symbol?", "relevant": [], "answerable": false}

@@ -1,0 +1,25 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - name: Unit + integration tests (offline, fake LLM)
+        run: pytest -q
+      - name: Retrieval quality gate
+        env:
+          RAG_EMBEDDING_PROVIDER: hash
+          RAG_DATA_DIR: ./var-ci
+        run: |
+          python -m rag.cli ingest data/sample_docs
+          python -m rag.cli eval data/eval/golden.jsonl --no-llm -k 5 --out eval_report.json
+          python - <<'PY'
+          import json, sys
+          s = json.load(open("eval_report.json"))["summary"]
+          print(s)
+          sys.exit(0 if s["hit@5"] >= 0.85 and s["mrr"] >= 0.7 else 1)
+          PY

@@ -1,0 +1,38 @@
+# Local production-like stack: API + Qdrant + one-shot indexer.
+#   docker compose up -d qdrant api
+#   docker compose run --rm indexer
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports: ["6333:6333"]
+    volumes: [qdrant:/qdrant/storage]
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      RAG_VECTOR_STORE: qdrant
+      RAG_QDRANT_URL: http://qdrant:6333
+      RAG_API_KEYS_FILE: /config/api_keys.yaml
+    volumes:
+      - ragdata:/data
+      - ./deploy/api_keys.yaml:/config/api_keys.yaml:ro
+    ports: ["8000:8000"]
+    depends_on: [qdrant]
+
+  indexer:
+    build: .
+    env_file: .env
+    environment:
+      RAG_VECTOR_STORE: qdrant
+      RAG_QDRANT_URL: http://qdrant:6333
+    volumes:
+      - ragdata:/data
+      - ./data/sample_docs:/docs:ro
+    command: ["python", "-m", "rag.cli", "ingest", "/docs", "--prune"]
+    depends_on: [qdrant]
+    profiles: ["jobs"]
+
+volumes:
+  qdrant:
+  ragdata:
